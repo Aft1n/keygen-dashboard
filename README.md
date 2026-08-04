@@ -118,13 +118,16 @@ A thin UI proxy. All data lives in your Keygen.sh server. The admin dashboard au
 
 ## Build & Deploy
 
-Builds use **Elysia AOT** (`elysia/plugin/aot/bun`): routes are compiled to a frozen manifest at build time instead of JIT at runtime, then bundled — smaller, faster startup, no runtime compiler in the bundle. The standalone binary is compiled from that AOT bundle, so the Docker image uses the same optimized artifact.
+Production builds use Bun's native bundler and standalone compiler. The Elysia AOT plugin is available as an opt-in experiment, but the current Elysia 2 beta AOT output has incorrect lifecycle behavior when bundled or compiled, so it is not used by the production Docker build.
 
 ```bash
-# AOT bundle only (dist/index.js) — for running under `bun dist/index.js`
+# Bundle only (dist/index.js) — for running under `bun dist/index.js`
 bun run build:bundle
 
-# AOT bundle + standalone Bun binary (dist/keygen-dashboard) — no Bun install needed on the host
+# Experimental Elysia AOT bundle (not for production)
+bun run build:aot
+
+# Standalone Bun binary (dist/keygen-dashboard) — no Bun install needed on the host
 bun run build
 
 # Run the binary

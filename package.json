@@ -35,6 +35,7 @@
     "test:watch": "bun test --watch src/__tests__",
     "build": "bun build.ts --binary",
     "build:bundle": "bun build.ts",
+    "build:aot": "bun build.ts --aot",
     "build:raw": "bun build ./src/index.ts --compile --outfile dist/keygen-dashboard"
   },
   "dependencies": {

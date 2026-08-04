@@ -12,8 +12,10 @@ import {
 } from "./auth/session";
 import { is2faEnabled } from "./auth/twofa";
 import { handleMcpRequest } from "./mcp";
+import packageJson from "../package.json";
 
 const port = Number(process.env.PORT) || 3000;
+const appVersion = String(packageJson.version ?? "0.0.0");
 
 const configured = !!(
   process.env.KEYGEN_ACCOUNT_ID &&
@@ -54,10 +56,7 @@ function wantsHtml(headers: Record<string, string | undefined>): boolean {
 export function buildApp() {
   return new Elysia()
     .get("/api/health", () => ({ status: "ok", uptime: process.uptime() }))
-    .get("/api/version", async () => {
-      const pkg = await Bun.file(import.meta.dir + "/../package.json").json();
-      return { version: pkg.version ?? "0.0.0" };
-    })
+    .get("/api/version", () => ({ version: appVersion }))
     .all("/mcp", ({ request, server }) => handleMcpRequest(request, server))
     .beforeHandle(({ request, headers, set }) => {
       const url = new URL(request.url);
